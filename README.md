@@ -1,8 +1,12 @@
 # Code X-Ray - NumPy-ML Machine Learning Algorithm Source Inspector & Interactive Learning Platform
 
-Code X-Ray turns the NumPy-ML algorithm repository into a searchable, learnable interactive website, providing module browsing, algorithm retrieval, math cards, learning paths, related functions, call structures, and algorithm comparison.
+Code X-Ray is an interactive platform that turns the NumPy-ML machine learning library into something you can **search, inspect, and learn from**. Instead of reading source files one by one, you describe what you need in natural language ("bandits", "reinforcement learning", "logistic regression") and the system locates the relevant module and algorithm, then opens a structured learning view for it.
 
-The repo already includes the new React frontend, FastAPI backend, and a SQLite demo index. After cloning there is no need to install MySQL or re-import NumPy-ML data.
+It is built as a **two-stage retrieval pipeline**. Step 1 searches across the whole repository to find the module that fits your query; step 2 carries the same query into that module and retrieves the specific algorithm classes and functions inside it. Both stages fuse keyword matching with semantic similarity, and results are ranked and shown with transparent scores rather than a black-box answer.
+
+Once an algorithm is found, the **Learn page** turns its real indexed source into study material: math cards backed by actual parameters and documentation, a step-by-step learning path, related functions, a static call graph, side-by-side algorithm comparison, source-based complexity evidence, AST-generated self-check questions, and similar-algorithm recommendations. A relevance-bubble visualization on the Browse page makes the relation between your query and the returned code immediately visible.
+
+The project bundles a **React + TypeScript frontend**, a **FastAPI backend**, a pre-indexed **SQLite demo database**, an evaluation suite (Hit@K, MRR, latency, ablation studies), and maintenance scripts for re-embedding and schema migration. After cloning there is no need to install MySQL or re-import NumPy-ML data — the site runs out of the box.
 
 ## Project Structure
 
