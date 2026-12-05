@@ -1,8 +1,50 @@
 # Collaboration & Contribution Guide (Code X-Ray group project)
 
+## 1. Member Contributions
+
+### Xiang Xinyue
+**Undergraduate Major:** Mathematics and Applied Mathematics
+
+**Contributions:** Defined the overall theme of the project and imported and stored the numpy-ml codebase into a local XAMPP MySQL database; based on semantic encoding and fusion strategies, designed a two-stage retrieval architecture of "first selecting a module, then retrieving algorithm classes within that module," ensuring the retrieval accuracy of the entire system.
+
+As the repository admin, maintained the GitHub repository and the main branch, reviewing and merging feature branches submitted by group members to ensure the normal operation of main and the stability of the repository.
+
+### Lei Yueming
+**Undergraduate Major:** Data Science and Big Data Technology
+
+**Contributions:** Optimized Math Card math-principle displays, Learning Path navigation, similar-algorithm recommendations, Call Graph visualizations, and algorithm comparison. Developed source-based complexity analysis, heuristically estimating time and space from loops, nesting, and operations, plus an interactive Quiz with question generation, answer display, reset, and fixed stale content when switching algorithms.
+
+Handled frontend optimization, testing, interaction fixes, version integration, and GitHub Pull Request submissions.
+
+### Chen Hanqing
+**Undergraduate Major:** Statistics
+
+**Contributions:** Built the evaluation benchmark and code, covering conventional naming, algorithm synonyms, long-tail queries, and out-of-domain negatives, with automated Hit@K, MRR, and millisecond-latency metrics. Tuned hybrid retrieval weights (optimal 0.2/0.8), compared routing fusion strategies (RRF vs. Lexical vs. Dense), and validated a two-stage cascade against global retrieval, raising Hit@3 by 25 points to 100%.
+
+Wrote core chapters on database modeling, dual-channel vectorization and RRF fusion, produced figures, and polished formulas and academic language.
+
+### Xia Qiansi
+**Undergraduate Major:** Journalism and Communication
+
+**Contributions:** Responsible for the front-end design and implementation of the Code-X-Ray website, translating the project's functional and information presentation requirements into a clear and intuitive web interface.
+
+Designed page layouts, visual styles, and user interactions to improve usability and presentation; also filmed the project demonstration video, showcasing the system's main features and workflow through practical demonstrations to help audiences understand the project's design rationale and practical value.
+
+### Wang Baixin
+**Undergraduate Major:** Big Data Management and Application
+
+**Contributions:** Designed and implemented the learning module, which organises the retrieved algorithms into a structured learning path and tracks reading progress for each algorithm; developed the visualisation of retrieval results as relevance-scaled semantic bubbles, making the relation between a query and the returned code immediately readable. Refined the system interface and delivered the work through feature branches and pull requests.
+
+### Suo Jingjing
+**Undergraduate Major:** Mathematics and Applied Mathematics
+
+**Contributions:** Integrated section drafts provided by teammates into the project report (overview, introduction, system architecture, retrieval design, LearnV3, development and testing, limitations, and conclusion).
+
+---
+
 This repo is **Cissy4mA/Code-X-ray_Numpy-ml**; `main` is a protected branch. **Nobody should push directly to main**. Always follow "create branch -> edit your files -> open PR -> lead merges".
 
-## 1. Standard Development Flow
+## 2. Standard Development Flow
 
 ```bash
 # 1. Clone the main repo (option A) or your own fork (option B)
@@ -96,3 +138,19 @@ bash scripts/deploy.sh            # auto-create DB + import from numpy-ml + star
 **After confirming OK, merge:**
 - On the GitHub PR page click Merge (Squash and merge); or locally `git checkout main && git merge feat/<role> && git push`; both merge into main and everyone sees it.
 - If verification fails: comment on the PR to request changes; have the member fix and re-open, do not merge.
+
+---
+
+## 8. Maintainer's Notes on Team Members (internal)
+
+*Added by the repository maintainer (Xiang Xinyue). These are candid working observations from the lead, not award citations.*
+
+**Lei Yueming (he)** - The fastest to respond and the most reliable at delivering on time, with consistently high quality. A large share of the learning-module ideas - the comparison view, the complexity analysis, the quiz design - came from him rather than from a spec handed down. Hand-offs with other members went smoothly, and both his working ability and his communication were solid. Together with Xia Qiansi, he was the most proactive and idea-driven member from the very start.
+
+**Xia Qiansi (she)** - Also strong. She responded to everything in time and owned the frontend, which turned out well; she rarely needed to be chased. Along with Lei Yueming, she was one of the two most proactive, idea-driven people at the start of the project.
+
+**Chen Hanqing (he)** - The person I communicated with most in this project, because he handled testing and the paper. On testing I had to go back and forth with him constantly: he ran the results and reported them back so we could align. On the paper he wrote his own part and also helped polish mine. He was responsible - whenever I pointed out something to fix, he fixed it as asked and checked it again; there was no sense of going through the motions, and everything that should be done was done. He never haggled over doing a bit more or a bit less. To be fair, I was not satisfied with his early test code - we argued back and forth for quite a while, because the test code he wrote diverged from my development logic. But overall he gave his best and cooperated well.
+
+**Wang Baixin (he)** - Weak. He did little on the backend feature-design side; most of it had already been finished by Lei Yueming, and he did not change much, so his workload was low. He needed someone to watch him and push him one step at a time - otherwise he would not move. In one week he said he could not finish his weekly task because of midterm revision, but who doesn't have midterms? That shows poor ability to handle several things in parallel. He would not communicate proactively unless someone prompted him. Overall his working ability was mediocre and everything needed someone chasing him. He never seemed to realize that he needed to finish development early so the frontend students would have enough time left.
+
+**Suo Jingjing (she)** - I have even less to say here. At the start she had no idea what she was supposed to do, and even after I assigned her a task she still did not know. She first said she wanted to do the backend, then could not do it and kept quiet about it - a whole week went by with zero output, she did not answer when I asked, and only admitted she could not manage after I warned her that her name would be left off the report. I told her to handle the paper instead. Then, when the paper stage required her to remind teammates to send their material, she could not even tell whether she was supposed to do the reminding or I was supposed to remind her to do it. She only started near the deadline, and what she produced was poor - she slapped a pile of shit together at the last minute. Everything had to be pointed out to her, and even after being reminded she still did it badly.
