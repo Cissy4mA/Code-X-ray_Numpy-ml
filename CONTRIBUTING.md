@@ -3,6 +3,8 @@
 ## 1. Member Contributions
 
 ### Xiang Xinyue
+**GitHub:** [@Cissy4mA](https://github.com/Cissy4mA)
+
 **Undergraduate Major:** Mathematics and Applied Mathematics
 
 **Contributions:** Defined the overall theme of the project and imported and stored the numpy-ml codebase into a local XAMPP MySQL database; based on semantic encoding and fusion strategies, designed a two-stage retrieval architecture of "first selecting a module, then retrieving algorithm classes within that module," ensuring the retrieval accuracy of the entire system.
@@ -10,6 +12,8 @@
 As the repository admin, maintained the GitHub repository and the main branch, reviewing and merging feature branches submitted by group members to ensure the normal operation of main and the stability of the repository.
 
 ### Lei Yueming
+**GitHub:** [@Asa-67](https://github.com/Asa-67)
+
 **Undergraduate Major:** Data Science and Big Data Technology
 
 **Contributions:** Optimized Math Card math-principle displays, Learning Path navigation, similar-algorithm recommendations, Call Graph visualizations, and algorithm comparison. Developed source-based complexity analysis, heuristically estimating time and space from loops, nesting, and operations, plus an interactive Quiz with question generation, answer display, reset, and fixed stale content when switching algorithms.
@@ -17,6 +21,8 @@ As the repository admin, maintained the GitHub repository and the main branch, r
 Handled frontend optimization, testing, interaction fixes, version integration, and GitHub Pull Request submissions.
 
 ### Chen Hanqing
+**GitHub:** [@tianweimengjianganlingrong-hub](https://github.com/tianweimengjianganlingrong-hub)
+
 **Undergraduate Major:** Statistics
 
 **Contributions:** Built the evaluation benchmark and code, covering conventional naming, algorithm synonyms, long-tail queries, and out-of-domain negatives, with automated Hit@K, MRR, and millisecond-latency metrics. Tuned hybrid retrieval weights (optimal 0.2/0.8), compared routing fusion strategies (RRF vs. Lexical vs. Dense), and validated a two-stage cascade against global retrieval, raising Hit@3 by 25 points to 100%.
@@ -24,6 +30,8 @@ Handled frontend optimization, testing, interaction fixes, version integration, 
 Wrote core chapters on database modeling, dual-channel vectorization and RRF fusion, produced figures, and polished formulas and academic language.
 
 ### Xia Qiansi
+**GitHub:** [@qiansixia-dotcom](https://github.com/qiansixia-dotcom)
+
 **Undergraduate Major:** Journalism and Communication
 
 **Contributions:** Responsible for the front-end design and implementation of the Code-X-Ray website, translating the project's functional and information presentation requirements into a clear and intuitive web interface.
@@ -31,11 +39,15 @@ Wrote core chapters on database modeling, dual-channel vectorization and RRF fus
 Designed page layouts, visual styles, and user interactions to improve usability and presentation; also filmed the project demonstration video, showcasing the system's main features and workflow through practical demonstrations to help audiences understand the project's design rationale and practical value.
 
 ### Wang Baixin
+**GitHub:** [@w8xhenry](https://github.com/w8xhenry)
+
 **Undergraduate Major:** Big Data Management and Application
 
 **Contributions:** Designed and implemented the learning module, which organises the retrieved algorithms into a structured learning path and tracks reading progress for each algorithm; developed the visualisation of retrieval results as relevance-scaled semantic bubbles, making the relation between a query and the returned code immediately readable. Refined the system interface and delivered the work through feature branches and pull requests.
 
 ### Suo Jingjing
+**GitHub:** [@SuoJingjing](https://github.com/SuoJingjing)
+
 **Undergraduate Major:** Mathematics and Applied Mathematics
 
 **Contributions:** Integrated section drafts provided by teammates into the project report (overview, introduction, system architecture, retrieval design, LearnV3, development and testing, limitations, and conclusion).
