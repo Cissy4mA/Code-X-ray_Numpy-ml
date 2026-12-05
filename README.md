@@ -8,22 +8,88 @@ The repo already includes the new React frontend, FastAPI backend, and a SQLite 
 
 ```text
 Code-X-ray_Numpy-ml/
-├── backend/                  # FastAPI, retrieval, learning modules, and DB adapters
-├── frontend/                 # React + TypeScript + Vite frontend source
-│   ├── src/
+├── backend/
+│   ├── app.py                # FastAPI assembly; all /api/* endpoints and static-site serving
+│   ├── db.py                 # DB connection + schema creation (SQLite and MySQL)
+│   ├── parser.py             # Source parsing, class/function chunk splitting, embeddings
+│   ├── index_pipeline.py     # Import and index NumPy-ML repositories
+│   ├── retrieval.py          # Hybrid keyword + semantic retrieval (3.1 / 3.2)
+│   ├── embedding_index.py    # Embedding model identity and dimension checks
+│   ├── learn.py              # Learn data: cards, compare, path, call graph, related functions
+│   ├── quiz.py               # AST-based self-check question generation
+│   └── __init__.py           # Package marker documenting module responsibilities
+├── frontend/
+│   ├── src/                  # React + TypeScript + Vite source
+│   │   ├── pages/            # Home page
+│   │   ├── sections/         # Browse and Learn UI sections
+│   │   ├── components/       # Shared UI components
+│   │   └── data/             # API client, error mapping, discovery and progress state
 │   ├── dist/                 # Built website, served directly by FastAPI
-│   └── legacy-index.html     # Legacy page, only a fallback when the build is missing
+│   ├── legacy-index.html     # Legacy single-file fallback when the build is missing
+│   └── package.json          # Frontend dependencies and npm scripts
 ├── data/
-│   ├── code_x_ray.sqlite3    # Pre-indexed demo database
-│   └── learn_content.json
-├── tests/                    # Retrieval evaluation and tests
+│   ├── code_x_ray.sqlite3    # Pre-indexed demo database (ready to run after clone)
+│   └── learn_content.json    # Curated learning content
 ├── scripts/
-│   ├── deploy.sh             # First-time install and start
-│   └── run.sh                # Daily start after installation
+│   ├── deploy.sh             # First-time install + start
+│   ├── run.sh                # Daily start after installation
+│   ├── export_db.sh          # Export the database to a SQL dump
+│   ├── reembed_all.py        # Back up and atomically rebuild all vectors with a pinned model
+│   ├── reembed_modules.py    # Legacy entry point for a full index rebuild
+│   ├── sweep_class_weight.py # Fusion-weight grid search for class retrieval
+│   ├── test_demo.py          # End-to-end chain verification (index -> retrieval -> citation)
+│   └── migrations/           # One-off database schema and data migration scripts
+├── tests/                    # Unit, API, evaluation and browser regression tests
+├── sample/sample_code.py     # Sample input for the paste-code flow
 ├── Dockerfile                # Container deployment entry point
-├── requirements.txt
-└── .env.example
+├── requirements.txt          # Python backend dependencies
+├── .env.example              # Configuration template (copy to .env)
+├── README.md
+└── CONTRIBUTING.md
 ```
+
+## Dependencies
+
+### Backend (Python)
+
+Exact versions are pinned in `requirements.txt` and installed automatically by `scripts/deploy.sh`:
+
+| Package | Version | Role |
+|---|---|---|
+| `fastapi` | 0.141.1 | HTTP API framework |
+| `uvicorn[standard]` | 0.52.4 | ASGI server |
+| `pydantic` | 2.13.5 | Request validation and serialization |
+| `PyMySQL` | 1.2.0 | MySQL driver (only used when `DB_BACKEND=mysql`) |
+| `numpy` | 1.26.4 | Numerical computation and vector similarity |
+| `sentence-transformers` | 6.0.1 | Local semantic embedding model |
+| `transformers` | 5.17.0 | Transformer model runtime |
+| `torch` | 2.6.0 | Tensor backend for the embedding model |
+
+No separate MySQL server, Redis, or message queue is required: the default deployment uses the bundled SQLite database and reads it directly.
+
+### Frontend (Node.js, only needed to edit or rebuild the UI)
+
+Dependencies and scripts live in `frontend/package.json`, with exact versions locked in `frontend/package-lock.json`. Main stack:
+
+- React 19, React DOM 19, React Router 7
+- Vite 7 (dev server and build), TypeScript 5.9
+- Tailwind CSS 3.4 with Radix UI primitives and lucide-react icons
+- Developer utilities: ESLint 9, PostCSS, Autoprefixer
+
+Installing frontend dependencies (`npm ci`) and building (`npm run build`) are only necessary when changing frontend source. Running the site uses the committed build in `frontend/dist/` and needs no Node.js.
+
+### Database schema
+
+The schema is defined in code in `backend/db.py` (`init_db()`), for both backends; no separate `.sql` schema file is needed to create tables. It contains five business tables plus one embedding-metadata table:
+
+- `projects` - indexed source projects
+- `modules` - module name, family, task, README text, aliases and README embedding
+- `code_files` - source files with their project/module links
+- `algorithms` - algorithm classes: metadata, source code, line range, call/reference edges, embeddings
+- `functions` - member and standalone functions linked to their class/file
+- `embedding_index` - pinned model name, revision and dimensions used for the stored vectors
+
+The pre-built SQLite file `data/code_x_ray.sqlite3` already contains this schema and indexed data. Historical one-off migrations are kept under `scripts/migrations/`.
 
 ## One-Command Local Run
 
@@ -203,6 +269,18 @@ MYSQL_PASSWORD=
 MYSQL_PORT=3306
 MYSQL_DB=code_x_ray
 ```
+
+## Source and Script Inventory
+
+Everything needed to run, regenerate and verify the project is committed to this repository - there are no external source files or untracked local scripts. The complete inventory:
+
+- **Database structure and data**: schema in `backend/db.py`; the pre-indexed dataset in `data/code_x_ray.sqlite3`; curated learn content in `data/learn_content.json`; one-off historical migrations in `scripts/migrations/` (v3 class/function split, README backfill, non-algorithm cleanup, DB rename/drop).
+- **Backend logic**: `backend/app.py`, `db.py`, `parser.py`, `index_pipeline.py`, `retrieval.py`, `embedding_index.py`, `learn.py`, `quiz.py`.
+- **Frontend**: full React/TypeScript source under `frontend/src/` (pages, sections, components, data helpers, styles), config files, `frontend/package.json` + lockfile, the committed production build in `frontend/dist/`, and `frontend/legacy-index.html` as a fallback.
+- **Data generation / indexing scripts**: `backend/index_pipeline.py` (import and index NumPy-ML), `scripts/reembed_all.py` and `scripts/reembed_modules.py` (rebuild embeddings), `scripts/sweep_class_weight.py` (retrieval weight search), `scripts/test_demo.py` (end-to-end pipeline check), `scripts/export_db.sh` (DB export).
+- **Evaluation and tests**: `tests/eval_test.py` (benchmarks + ablation), `tests/test_third_part.py` (3.1 -> 3.2 flow), `tests/staged_vs_global.py` (two-stage comparison), `tests/test_learn_api.py`, `tests/test_quiz.py`, `tests/test_embedding_index.py`, `tests/test_semantic_search.py`, `tests/test_frontend.cjs`, `tests/test_browser.cjs`, `tests/test_api_display.cjs`, `tests/test_discovery_browser.cjs`, `tests/test_live_requirements.cjs`, and `tests/main_recommendation_reference.cjs`.
+
+Sample input for the paste-code flow is in `sample/sample_code.py`. Private progress notes and local reports are intentionally kept outside the repository.
 
 ## Pre-submit Checks
 
