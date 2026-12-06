@@ -1,5 +1,7 @@
 # Code X-Ray - NumPy-ML Machine Learning Algorithm Source Inspector & Interactive Learning Platform
 
+![Code X-Ray interface overview](docs/hero.jpg)
+
 <video src="docs/demo.mp4" poster="docs/demo-poster.jpg" controls preload="metadata" width="800"></video>
 
 > **Demo walkthrough** (recorded by Xia Qiansi) - a quick tour of the platform's search and learning features. If the inline player does not load, [watch the video on Google Drive](https://drive.google.com/file/d/1-cZECVoulUr_NB-TyWBe0UffgOAlPSkI/view?usp=drivesdk).
