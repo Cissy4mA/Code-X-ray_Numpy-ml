@@ -1,5 +1,9 @@
 # Code X-Ray - NumPy-ML Machine Learning Algorithm Source Inspector & Interactive Learning Platform
 
+<video src="docs/demo.mp4" poster="docs/demo-poster.jpg" controls preload="metadata" width="800"></video>
+
+> **Demo walkthrough** (recorded by Xia Qiansi) - a quick tour of the platform's search and learning features. If the inline player does not load, [watch the video on Google Drive](https://drive.google.com/file/d/1-cZECVoulUr_NB-TyWBe0UffgOAlPSkI/view?usp=drivesdk).
+
 Code X-Ray is an interactive platform that turns the NumPy-ML machine learning library into something you can **search, inspect, and learn from**. Instead of reading source files one by one, you describe what you need in natural language ("bandits", "reinforcement learning", "logistic regression") and the system locates the relevant module and algorithm, then opens a structured learning view for it.
 
 It is built as a **two-stage retrieval pipeline**. Step 1 searches across the whole repository to find the module that fits your query; step 2 carries the same query into that module and retrieves the specific algorithm classes and functions inside it. Both stages fuse keyword matching with semantic similarity, and results are ranked and shown with transparent scores rather than a black-box answer.
